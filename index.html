@@ -1,1 +1,51 @@
-Привет
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Добавить запись</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <button id="insertButton">Добавить запись</button>
+  <p id="result"></p>
+
+  <script>
+    const SUPABASE_URL = "https://<project-ref>.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishablesb_publishable_vy_4cBTbpsS-TpGt0tkU4A_EbvLd6i7";
+
+    const client = supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    document
+      .getElementById("insertButton")
+      .addEventListener("click", insertRow);
+
+    async function insertRow() {
+      const row = {
+        name: "yandd123",
+        email: "l1029l1029l1029@gmail.com"
+      };
+
+      const { data, error } = await client
+        .from("users")
+        .insert(row)
+        .select()
+        .single();
+
+      const result = document.getElementById("result");
+
+      if (error) {
+        console.error("Ошибка вставки:", error);
+        result.textContent = "Не удалось добавить запись: " + error.message;
+        return;
+      }
+
+      console.log("Добавленная запись:", data);
+      result.textContent = "Запись добавлена.";
+    }
+  </script>
+</body>
+</html>
